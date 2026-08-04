@@ -1,0 +1,984 @@
+# PRD 覆盖矩阵
+#
+# 事实源：docs/0.1种子文件(传统+AI)/传统种子文件/0.Madehall_PRD.md（vFinal·r1）
+# 校验：node scripts/check-req-coverage.mjs --phase=p3|p4|p5（判据＝退出码 0）
+# 阶段：P3 建（disposition＝归宿声明），P4 回填（*_refs/*_ids＝真实坐标，SOP-1 §一 产出表）
+#
+# 约束（SOP-1 §6.4）：
+#   1) disposition 恒必填非空，取值域＝seed|ui|type|rule|api|spec|dropped
+#   2) dropped 与其余取值互斥；dropped 行不出现任何 *_refs/*_ids 字段
+#   3) 含 seed 必填 seed_section（1–5）；dropped 必填 drop_reason 且须匹配种子附录 A 条目
+#   4) PRD 每个 REQ-ID 在本文件中恰好出现一次
+#
+# 生成于 P3，Agent 自裁版，待负责人复核。REQ-ID 总数＝280。
+
+reqs:
+  # ── 第 1 章 ──
+  - req_id: REQ-01-01
+    prd_anchor: "#req-01-01"
+    disposition: [seed]
+    seed_section: 1
+  - req_id: REQ-01-02
+    prd_anchor: "#req-01-02"
+    disposition: [seed]
+    seed_section: 1
+  - req_id: REQ-01-03
+    prd_anchor: "#req-01-03"
+    disposition: [seed, ui]
+    seed_section: 1
+  - req_id: REQ-01-04
+    prd_anchor: "#req-01-04"
+    disposition: [seed, rule]
+    seed_section: 2
+  - req_id: REQ-01-05
+    prd_anchor: "#req-01-05"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-01-06
+    prd_anchor: "#req-01-06"
+    disposition: [seed, rule]
+    seed_section: 2
+  - req_id: REQ-01-07
+    prd_anchor: "#req-01-07"
+    disposition: [seed, type]
+    seed_section: 2
+  - req_id: REQ-01-08
+    prd_anchor: "#req-01-08"
+    disposition: [dropped]
+    drop_reason: "种子附录 A · 废止能力清单 · D-A · 非目标与禁止清单（REQ-01-08）"
+  - req_id: REQ-01-09
+    prd_anchor: "#req-01-09"
+    disposition: [seed, rule]
+    seed_section: 2
+  # ── 第 2 章 ──
+  - req_id: REQ-02-01
+    prd_anchor: "#req-02-01"
+    disposition: [rule, api]
+  - req_id: REQ-02-02
+    prd_anchor: "#req-02-02"
+    disposition: [type, api]
+  - req_id: REQ-02-03
+    prd_anchor: "#req-02-03"
+    disposition: [rule]
+  - req_id: REQ-02-04
+    prd_anchor: "#req-02-04"
+    disposition: [rule, api]
+  - req_id: REQ-02-05
+    prd_anchor: "#req-02-05"
+    disposition: [rule, api]
+  - req_id: REQ-02-06
+    prd_anchor: "#req-02-06"
+    disposition: [rule]
+  - req_id: REQ-02-07
+    prd_anchor: "#req-02-07"
+    disposition: [rule]
+  - req_id: REQ-02-08
+    prd_anchor: "#req-02-08"
+    disposition: [spec]
+  # ── 第 3 章 ──
+  - req_id: REQ-03-01
+    prd_anchor: "#req-03-01"
+    disposition: [seed, rule]
+    seed_section: 2
+  - req_id: REQ-03-02
+    prd_anchor: "#req-03-02"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-03-03
+    prd_anchor: "#req-03-03"
+    disposition: [type, rule]
+  - req_id: REQ-03-04
+    prd_anchor: "#req-03-04"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-03-05
+    prd_anchor: "#req-03-05"
+    disposition: [rule]
+  - req_id: REQ-03-06
+    prd_anchor: "#req-03-06"
+    disposition: [rule, spec]
+  - req_id: REQ-03-07
+    prd_anchor: "#req-03-07"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-03-08
+    prd_anchor: "#req-03-08"
+    disposition: [seed, rule]
+    seed_section: 4
+  - req_id: REQ-03-09
+    prd_anchor: "#req-03-09"
+    disposition: [ui, rule]
+  - req_id: REQ-03-10
+    prd_anchor: "#req-03-10"
+    disposition: [seed, type]
+    seed_section: 2
+  - req_id: REQ-03-11
+    prd_anchor: "#req-03-11"
+    disposition: [rule]
+  # ── 第 4 章 ──
+  - req_id: REQ-04-01
+    prd_anchor: "#req-04-01"
+    disposition: [seed, type, rule]
+    seed_section: 4
+  - req_id: REQ-04-02
+    prd_anchor: "#req-04-02"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-04-03
+    prd_anchor: "#req-04-03"
+    disposition: [rule, api]
+  - req_id: REQ-04-04
+    prd_anchor: "#req-04-04"
+    disposition: [seed, type]
+    seed_section: 2
+  - req_id: REQ-04-05
+    prd_anchor: "#req-04-05"
+    disposition: [type, rule]
+  - req_id: REQ-04-06
+    prd_anchor: "#req-04-06"
+    disposition: [seed, rule, api]
+    seed_section: 3
+  - req_id: REQ-04-07
+    prd_anchor: "#req-04-07"
+    disposition: [rule]
+  - req_id: REQ-04-08
+    prd_anchor: "#req-04-08"
+    disposition: [rule]
+  - req_id: REQ-04-09
+    prd_anchor: "#req-04-09"
+    disposition: [ui, rule]
+  - req_id: REQ-04-10
+    prd_anchor: "#req-04-10"
+    disposition: [type, rule]
+  - req_id: REQ-04-11
+    prd_anchor: "#req-04-11"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  # ── 第 5 章 ──
+  - req_id: REQ-05-01
+    prd_anchor: "#req-05-01"
+    disposition: [seed]
+    seed_section: 2
+  - req_id: REQ-05-02
+    prd_anchor: "#req-05-02"
+    disposition: [rule]
+  - req_id: REQ-05-03
+    prd_anchor: "#req-05-03"
+    disposition: [rule]
+  - req_id: REQ-05-04
+    prd_anchor: "#req-05-04"
+    disposition: [rule]
+  - req_id: REQ-05-05
+    prd_anchor: "#req-05-05"
+    disposition: [rule]
+  - req_id: REQ-05-06
+    prd_anchor: "#req-05-06"
+    disposition: [rule]
+  - req_id: REQ-05-07
+    prd_anchor: "#req-05-07"
+    disposition: [rule]
+  - req_id: REQ-05-08
+    prd_anchor: "#req-05-08"
+    disposition: [rule]
+  - req_id: REQ-05-09
+    prd_anchor: "#req-05-09"
+    disposition: [rule]
+  - req_id: REQ-05-10
+    prd_anchor: "#req-05-10"
+    disposition: [rule]
+  - req_id: REQ-05-11
+    prd_anchor: "#req-05-11"
+    disposition: [seed, type, rule]
+    seed_section: 4
+  - req_id: REQ-05-12
+    prd_anchor: "#req-05-12"
+    disposition: [ui, rule]
+  # ── 第 6 章 ──
+  - req_id: REQ-06-01
+    prd_anchor: "#req-06-01"
+    disposition: [seed, ui, rule]
+    seed_section: 3
+  - req_id: REQ-06-02
+    prd_anchor: "#req-06-02"
+    disposition: [type, rule]
+  - req_id: REQ-06-03
+    prd_anchor: "#req-06-03"
+    disposition: [seed, type]
+    seed_section: 2
+  - req_id: REQ-06-04
+    prd_anchor: "#req-06-04"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-06-05
+    prd_anchor: "#req-06-05"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-06-06
+    prd_anchor: "#req-06-06"
+    disposition: [seed, rule, api]
+    seed_section: 3
+  - req_id: REQ-06-07
+    prd_anchor: "#req-06-07"
+    disposition: [rule]
+  - req_id: REQ-06-08
+    prd_anchor: "#req-06-08"
+    disposition: [rule]
+  - req_id: REQ-06-09
+    prd_anchor: "#req-06-09"
+    disposition: [seed, rule]
+    seed_section: 2
+  - req_id: REQ-06-10
+    prd_anchor: "#req-06-10"
+    disposition: [seed, rule, api]
+    seed_section: 4
+  - req_id: REQ-06-11
+    prd_anchor: "#req-06-11"
+    disposition: [seed, ui, rule]
+    seed_section: 3
+  - req_id: REQ-06-12
+    prd_anchor: "#req-06-12"
+    disposition: [type, rule]
+  - req_id: REQ-06-13
+    prd_anchor: "#req-06-13"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-06-14
+    prd_anchor: "#req-06-14"
+    disposition: [ui, rule]
+  - req_id: REQ-06-15
+    prd_anchor: "#req-06-15"
+    disposition: [seed, rule]
+    seed_section: 4
+  - req_id: REQ-06-16
+    prd_anchor: "#req-06-16"
+    disposition: [rule]
+  - req_id: REQ-06-17
+    prd_anchor: "#req-06-17"
+    disposition: [seed, type, rule]
+    seed_section: 3
+  # ── 第 7 章 ──
+  - req_id: REQ-07-01
+    prd_anchor: "#req-07-01"
+    disposition: [ui]
+  - req_id: REQ-07-02
+    prd_anchor: "#req-07-02"
+    disposition: [ui, rule]
+  - req_id: REQ-07-03
+    prd_anchor: "#req-07-03"
+    disposition: [ui, rule]
+  - req_id: REQ-07-04
+    prd_anchor: "#req-07-04"
+    disposition: [ui, rule]
+  - req_id: REQ-07-05
+    prd_anchor: "#req-07-05"
+    disposition: [ui, rule]
+  - req_id: REQ-07-06
+    prd_anchor: "#req-07-06"
+    disposition: [ui, rule]
+  - req_id: REQ-07-07
+    prd_anchor: "#req-07-07"
+    disposition: [ui]
+  - req_id: REQ-07-08
+    prd_anchor: "#req-07-08"
+    disposition: [ui]
+  - req_id: REQ-07-09
+    prd_anchor: "#req-07-09"
+    disposition: [ui, rule]
+  - req_id: REQ-07-10
+    prd_anchor: "#req-07-10"
+    disposition: [ui]
+  - req_id: REQ-07-11
+    prd_anchor: "#req-07-11"
+    disposition: [ui]
+  - req_id: REQ-07-12
+    prd_anchor: "#req-07-12"
+    disposition: [ui]
+  - req_id: REQ-07-13
+    prd_anchor: "#req-07-13"
+    disposition: [ui]
+  - req_id: REQ-07-14
+    prd_anchor: "#req-07-14"
+    disposition: [ui]
+  - req_id: REQ-07-15
+    prd_anchor: "#req-07-15"
+    disposition: [ui]
+  - req_id: REQ-07-16
+    prd_anchor: "#req-07-16"
+    disposition: [ui]
+  - req_id: REQ-07-17
+    prd_anchor: "#req-07-17"
+    disposition: [ui, type]
+  - req_id: REQ-07-18
+    prd_anchor: "#req-07-18"
+    disposition: [ui, rule]
+  - req_id: REQ-07-19
+    prd_anchor: "#req-07-19"
+    disposition: [ui, rule]
+  - req_id: REQ-07-20
+    prd_anchor: "#req-07-20"
+    disposition: [ui]
+  - req_id: REQ-07-21
+    prd_anchor: "#req-07-21"
+    disposition: [ui, rule]
+  - req_id: REQ-07-22
+    prd_anchor: "#req-07-22"
+    disposition: [ui, rule]
+  - req_id: REQ-07-23
+    prd_anchor: "#req-07-23"
+    disposition: [seed, rule]
+    seed_section: 4
+  - req_id: REQ-07-24
+    prd_anchor: "#req-07-24"
+    disposition: [type, rule]
+  - req_id: REQ-07-25
+    prd_anchor: "#req-07-25"
+    disposition: [seed, ui, rule]
+    seed_section: 3
+  - req_id: REQ-07-26
+    prd_anchor: "#req-07-26"
+    disposition: [ui, rule]
+  # ── 第 8 章 ──
+  - req_id: REQ-08-01
+    prd_anchor: "#req-08-01"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-08-02
+    prd_anchor: "#req-08-02"
+    disposition: [type, rule]
+  - req_id: REQ-08-03
+    prd_anchor: "#req-08-03"
+    disposition: [rule]
+  - req_id: REQ-08-04
+    prd_anchor: "#req-08-04"
+    disposition: [type, rule]
+  - req_id: REQ-08-05
+    prd_anchor: "#req-08-05"
+    disposition: [rule]
+  - req_id: REQ-08-06
+    prd_anchor: "#req-08-06"
+    disposition: [rule]
+  - req_id: REQ-08-07
+    prd_anchor: "#req-08-07"
+    disposition: [seed, rule]
+    seed_section: 3
+  # ── 第 9 章 ──
+  - req_id: REQ-09-01
+    prd_anchor: "#req-09-01"
+    disposition: [seed, type]
+    seed_section: 2
+  - req_id: REQ-09-02
+    prd_anchor: "#req-09-02"
+    disposition: [seed, ui, rule]
+    seed_section: 3
+  - req_id: REQ-09-03
+    prd_anchor: "#req-09-03"
+    disposition: [ui, rule]
+  - req_id: REQ-09-04
+    prd_anchor: "#req-09-04"
+    disposition: [type, rule]
+  - req_id: REQ-09-05
+    prd_anchor: "#req-09-05"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-09-06
+    prd_anchor: "#req-09-06"
+    disposition: [type, rule]
+  - req_id: REQ-09-07
+    prd_anchor: "#req-09-07"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-09-08
+    prd_anchor: "#req-09-08"
+    disposition: [ui, rule]
+  - req_id: REQ-09-09
+    prd_anchor: "#req-09-09"
+    disposition: [ui]
+  - req_id: REQ-09-10
+    prd_anchor: "#req-09-10"
+    disposition: [seed, rule]
+    seed_section: 5
+  - req_id: REQ-09-11
+    prd_anchor: "#req-09-11"
+    disposition: [seed, rule]
+    seed_section: 5
+  - req_id: REQ-09-12
+    prd_anchor: "#req-09-12"
+    disposition: [ui, rule]
+  - req_id: REQ-09-13
+    prd_anchor: "#req-09-13"
+    disposition: [rule]
+  - req_id: REQ-09-14
+    prd_anchor: "#req-09-14"
+    disposition: [type, rule, api]
+  - req_id: REQ-09-15
+    prd_anchor: "#req-09-15"
+    disposition: [type, rule]
+  - req_id: REQ-09-16
+    prd_anchor: "#req-09-16"
+    disposition: [type, rule]
+  - req_id: REQ-09-17
+    prd_anchor: "#req-09-17"
+    disposition: [ui, rule]
+  - req_id: REQ-09-18
+    prd_anchor: "#req-09-18"
+    disposition: [rule]
+  - req_id: REQ-09-19
+    prd_anchor: "#req-09-19"
+    disposition: [ui, rule]
+  - req_id: REQ-09-20
+    prd_anchor: "#req-09-20"
+    disposition: [ui, rule]
+  - req_id: REQ-09-21
+    prd_anchor: "#req-09-21"
+    disposition: [ui, rule]
+  # ── 第 10 章 ──
+  - req_id: REQ-10-01
+    prd_anchor: "#req-10-01"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-10-02
+    prd_anchor: "#req-10-02"
+    disposition: [type, rule]
+  - req_id: REQ-10-03
+    prd_anchor: "#req-10-03"
+    disposition: [rule]
+  - req_id: REQ-10-04
+    prd_anchor: "#req-10-04"
+    disposition: [seed, ui, type]
+    seed_section: 3
+  - req_id: REQ-10-05
+    prd_anchor: "#req-10-05"
+    disposition: [rule]
+  - req_id: REQ-10-06
+    prd_anchor: "#req-10-06"
+    disposition: [rule]
+  - req_id: REQ-10-07
+    prd_anchor: "#req-10-07"
+    disposition: [ui, type, rule]
+  - req_id: REQ-10-08
+    prd_anchor: "#req-10-08"
+    disposition: [ui, rule]
+  - req_id: REQ-10-09
+    prd_anchor: "#req-10-09"
+    disposition: [type, rule]
+  - req_id: REQ-10-10
+    prd_anchor: "#req-10-10"
+    disposition: [seed, type]
+    seed_section: 2
+  - req_id: REQ-10-11
+    prd_anchor: "#req-10-11"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-10-12
+    prd_anchor: "#req-10-12"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-10-13
+    prd_anchor: "#req-10-13"
+    disposition: [rule]
+  - req_id: REQ-10-14
+    prd_anchor: "#req-10-14"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-10-15
+    prd_anchor: "#req-10-15"
+    disposition: [ui, rule]
+  - req_id: REQ-10-16
+    prd_anchor: "#req-10-16"
+    disposition: [seed, rule]
+    seed_section: 2
+  - req_id: REQ-10-17
+    prd_anchor: "#req-10-17"
+    disposition: [seed, ui, rule]
+    seed_section: 3
+  # ── 第 11 章 ──
+  - req_id: REQ-11-01
+    prd_anchor: "#req-11-01"
+    disposition: [seed, rule]
+    seed_section: 2
+  - req_id: REQ-11-02
+    prd_anchor: "#req-11-02"
+    disposition: [rule]
+  - req_id: REQ-11-03
+    prd_anchor: "#req-11-03"
+    disposition: [type, rule]
+  - req_id: REQ-11-04
+    prd_anchor: "#req-11-04"
+    disposition: [seed, ui]
+    seed_section: 3
+  - req_id: REQ-11-05
+    prd_anchor: "#req-11-05"
+    disposition: [ui]
+  - req_id: REQ-11-06
+    prd_anchor: "#req-11-06"
+    disposition: [ui, rule]
+  - req_id: REQ-11-07
+    prd_anchor: "#req-11-07"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-11-08
+    prd_anchor: "#req-11-08"
+    disposition: [rule]
+  - req_id: REQ-11-09
+    prd_anchor: "#req-11-09"
+    disposition: [seed, rule]
+    seed_section: 4
+  - req_id: REQ-11-10
+    prd_anchor: "#req-11-10"
+    disposition: [ui, rule]
+  - req_id: REQ-11-11
+    prd_anchor: "#req-11-11"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-11-12
+    prd_anchor: "#req-11-12"
+    disposition: [seed, rule, api]
+    seed_section: 3
+  - req_id: REQ-11-13
+    prd_anchor: "#req-11-13"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-11-14
+    prd_anchor: "#req-11-14"
+    disposition: [rule]
+  - req_id: REQ-11-15
+    prd_anchor: "#req-11-15"
+    disposition: [rule]
+  - req_id: REQ-11-16
+    prd_anchor: "#req-11-16"
+    disposition: [seed, type, rule]
+    seed_section: 3
+  - req_id: REQ-11-17
+    prd_anchor: "#req-11-17"
+    disposition: [rule]
+  - req_id: REQ-11-18
+    prd_anchor: "#req-11-18"
+    disposition: [ui]
+  - req_id: REQ-11-19
+    prd_anchor: "#req-11-19"
+    disposition: [ui]
+  - req_id: REQ-11-20
+    prd_anchor: "#req-11-20"
+    disposition: [ui]
+  - req_id: REQ-11-21
+    prd_anchor: "#req-11-21"
+    disposition: [ui, rule]
+  - req_id: REQ-11-22
+    prd_anchor: "#req-11-22"
+    disposition: [seed, type]
+    seed_section: 2
+  - req_id: REQ-11-23
+    prd_anchor: "#req-11-23"
+    disposition: [ui]
+  - req_id: REQ-11-24
+    prd_anchor: "#req-11-24"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  # ── 第 12 章 ──
+  - req_id: REQ-12-01
+    prd_anchor: "#req-12-01"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-12-02
+    prd_anchor: "#req-12-02"
+    disposition: [type, rule]
+  - req_id: REQ-12-03
+    prd_anchor: "#req-12-03"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-12-04
+    prd_anchor: "#req-12-04"
+    disposition: [type, rule]
+  - req_id: REQ-12-05
+    prd_anchor: "#req-12-05"
+    disposition: [type, rule]
+  - req_id: REQ-12-06
+    prd_anchor: "#req-12-06"
+    disposition: [rule]
+  - req_id: REQ-12-07
+    prd_anchor: "#req-12-07"
+    disposition: [ui, rule]
+  - req_id: REQ-12-08
+    prd_anchor: "#req-12-08"
+    disposition: [ui, rule]
+  - req_id: REQ-12-09
+    prd_anchor: "#req-12-09"
+    disposition: [type, rule]
+  - req_id: REQ-12-10
+    prd_anchor: "#req-12-10"
+    disposition: [type, rule]
+  - req_id: REQ-12-11
+    prd_anchor: "#req-12-11"
+    disposition: [type, rule]
+  - req_id: REQ-12-12
+    prd_anchor: "#req-12-12"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-12-13
+    prd_anchor: "#req-12-13"
+    disposition: [rule, api]
+  - req_id: REQ-12-14
+    prd_anchor: "#req-12-14"
+    disposition: [type, rule]
+  - req_id: REQ-12-15
+    prd_anchor: "#req-12-15"
+    disposition: [seed, ui, rule]
+    seed_section: 4
+  - req_id: REQ-12-16
+    prd_anchor: "#req-12-16"
+    disposition: [ui, rule]
+  - req_id: REQ-12-17
+    prd_anchor: "#req-12-17"
+    disposition: [ui]
+  - req_id: REQ-12-18
+    prd_anchor: "#req-12-18"
+    disposition: [rule]
+  # ── 第 13 章 ──
+  - req_id: REQ-13-01
+    prd_anchor: "#req-13-01"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-13-02
+    prd_anchor: "#req-13-02"
+    disposition: [rule, spec]
+  - req_id: REQ-13-03
+    prd_anchor: "#req-13-03"
+    disposition: [seed, rule, api]
+    seed_section: 4
+  - req_id: REQ-13-04
+    prd_anchor: "#req-13-04"
+    disposition: [seed, rule]
+    seed_section: 5
+  - req_id: REQ-13-05
+    prd_anchor: "#req-13-05"
+    disposition: [seed, rule, api]
+    seed_section: 4
+  # ── 第 14 章 ──
+  - req_id: REQ-14-01
+    prd_anchor: "#req-14-01"
+    disposition: [seed, ui, type]
+    seed_section: 3
+  - req_id: REQ-14-02
+    prd_anchor: "#req-14-02"
+    disposition: [rule]
+  - req_id: REQ-14-03
+    prd_anchor: "#req-14-03"
+    disposition: [type, rule]
+  - req_id: REQ-14-04
+    prd_anchor: "#req-14-04"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-14-05
+    prd_anchor: "#req-14-05"
+    disposition: [ui, type]
+  - req_id: REQ-14-06
+    prd_anchor: "#req-14-06"
+    disposition: [type, rule]
+  - req_id: REQ-14-07
+    prd_anchor: "#req-14-07"
+    disposition: [ui, rule]
+  - req_id: REQ-14-08
+    prd_anchor: "#req-14-08"
+    disposition: [seed, rule]
+    seed_section: 4
+  - req_id: REQ-14-09
+    prd_anchor: "#req-14-09"
+    disposition: [ui, rule]
+  - req_id: REQ-14-10
+    prd_anchor: "#req-14-10"
+    disposition: [rule]
+  - req_id: REQ-14-11
+    prd_anchor: "#req-14-11"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-14-12
+    prd_anchor: "#req-14-12"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-14-13
+    prd_anchor: "#req-14-13"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  # ── 第 15 章 ──
+  - req_id: REQ-15-01
+    prd_anchor: "#req-15-01"
+    disposition: [seed, rule]
+    seed_section: 4
+  - req_id: REQ-15-02
+    prd_anchor: "#req-15-02"
+    disposition: [seed, type, rule]
+    seed_section: 4
+  - req_id: REQ-15-03
+    prd_anchor: "#req-15-03"
+    disposition: [seed, type, rule]
+    seed_section: 4
+  - req_id: REQ-15-04
+    prd_anchor: "#req-15-04"
+    disposition: [seed, rule]
+    seed_section: 4
+  # ── 第 16 章 ──
+  - req_id: REQ-16-01
+    prd_anchor: "#req-16-01"
+    disposition: [ui, rule]
+  - req_id: REQ-16-02
+    prd_anchor: "#req-16-02"
+    disposition: [rule]
+  - req_id: REQ-16-03
+    prd_anchor: "#req-16-03"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-16-04
+    prd_anchor: "#req-16-04"
+    disposition: [type, rule]
+  - req_id: REQ-16-05
+    prd_anchor: "#req-16-05"
+    disposition: [ui, rule]
+  - req_id: REQ-16-06
+    prd_anchor: "#req-16-06"
+    disposition: [rule]
+  - req_id: REQ-16-07
+    prd_anchor: "#req-16-07"
+    disposition: [ui, rule]
+  - req_id: REQ-16-08
+    prd_anchor: "#req-16-08"
+    disposition: [rule]
+  - req_id: REQ-16-09
+    prd_anchor: "#req-16-09"
+    disposition: [rule]
+  - req_id: REQ-16-10
+    prd_anchor: "#req-16-10"
+    disposition: [rule]
+  - req_id: REQ-16-11
+    prd_anchor: "#req-16-11"
+    disposition: [rule]
+  - req_id: REQ-16-12
+    prd_anchor: "#req-16-12"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-16-13
+    prd_anchor: "#req-16-13"
+    disposition: [seed, type]
+    seed_section: 2
+  - req_id: REQ-16-14
+    prd_anchor: "#req-16-14"
+    disposition: [rule, spec]
+  - req_id: REQ-16-15
+    prd_anchor: "#req-16-15"
+    disposition: [rule]
+  - req_id: REQ-16-16
+    prd_anchor: "#req-16-16"
+    disposition: [rule, spec]
+  # ── 第 17 章 ──
+  - req_id: REQ-17-01
+    prd_anchor: "#req-17-01"
+    disposition: [seed, rule, api]
+    seed_section: 4
+  - req_id: REQ-17-02
+    prd_anchor: "#req-17-02"
+    disposition: [seed, api]
+    seed_section: 4
+  - req_id: REQ-17-03
+    prd_anchor: "#req-17-03"
+    disposition: [seed, type, api]
+    seed_section: 2
+  - req_id: REQ-17-04
+    prd_anchor: "#req-17-04"
+    disposition: [seed, rule, api]
+    seed_section: 4
+  - req_id: REQ-17-05
+    prd_anchor: "#req-17-05"
+    disposition: [seed, rule, api]
+    seed_section: 4
+  - req_id: REQ-17-06
+    prd_anchor: "#req-17-06"
+    disposition: [rule]
+  # ── 第 18 章 ──
+  - req_id: REQ-18-01
+    prd_anchor: "#req-18-01"
+    disposition: [seed, type]
+    seed_section: 5
+  # ── 第 19 章 ──
+  - req_id: REQ-19-01
+    prd_anchor: "#req-19-01"
+    disposition: [seed, type]
+    seed_section: 2
+  - req_id: REQ-19-02
+    prd_anchor: "#req-19-02"
+    disposition: [type, rule]
+  - req_id: REQ-19-03
+    prd_anchor: "#req-19-03"
+    disposition: [type]
+  - req_id: REQ-19-04
+    prd_anchor: "#req-19-04"
+    disposition: [type]
+  - req_id: REQ-19-05
+    prd_anchor: "#req-19-05"
+    disposition: [type, rule]
+  - req_id: REQ-19-06
+    prd_anchor: "#req-19-06"
+    disposition: [type, rule]
+  - req_id: REQ-19-07
+    prd_anchor: "#req-19-07"
+    disposition: [rule]
+  - req_id: REQ-19-08
+    prd_anchor: "#req-19-08"
+    disposition: [rule]
+  - req_id: REQ-19-09
+    prd_anchor: "#req-19-09"
+    disposition: [rule]
+  - req_id: REQ-19-10
+    prd_anchor: "#req-19-10"
+    disposition: [rule]
+  - req_id: REQ-19-11
+    prd_anchor: "#req-19-11"
+    disposition: [rule]
+  - req_id: REQ-19-12
+    prd_anchor: "#req-19-12"
+    disposition: [rule]
+  - req_id: REQ-19-13
+    prd_anchor: "#req-19-13"
+    disposition: [type, rule]
+  - req_id: REQ-19-14
+    prd_anchor: "#req-19-14"
+    disposition: [seed, type]
+    seed_section: 2
+  # ── 第 20 章 ──
+  - req_id: REQ-20-01
+    prd_anchor: "#req-20-01"
+    disposition: [ui, type, rule]
+  - req_id: REQ-20-02
+    prd_anchor: "#req-20-02"
+    disposition: [seed, rule]
+    seed_section: 4
+  - req_id: REQ-20-03
+    prd_anchor: "#req-20-03"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-20-04
+    prd_anchor: "#req-20-04"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-20-05
+    prd_anchor: "#req-20-05"
+    disposition: [seed, rule]
+    seed_section: 3
+  - req_id: REQ-20-06
+    prd_anchor: "#req-20-06"
+    disposition: [seed, type, rule]
+    seed_section: 4
+  - req_id: REQ-20-07
+    prd_anchor: "#req-20-07"
+    disposition: [seed, rule]
+    seed_section: 4
+  - req_id: REQ-20-08
+    prd_anchor: "#req-20-08"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-20-09
+    prd_anchor: "#req-20-09"
+    disposition: [ui, rule]
+  - req_id: REQ-20-10
+    prd_anchor: "#req-20-10"
+    disposition: [rule]
+  - req_id: REQ-20-11
+    prd_anchor: "#req-20-11"
+    disposition: [ui, rule]
+  - req_id: REQ-20-12
+    prd_anchor: "#req-20-12"
+    disposition: [ui, rule]
+  - req_id: REQ-20-13
+    prd_anchor: "#req-20-13"
+    disposition: [seed, rule]
+    seed_section: 5
+  - req_id: REQ-20-14
+    prd_anchor: "#req-20-14"
+    disposition: [ui, rule]
+  - req_id: REQ-20-15
+    prd_anchor: "#req-20-15"
+    disposition: [rule]
+  - req_id: REQ-20-16
+    prd_anchor: "#req-20-16"
+    disposition: [rule]
+  - req_id: REQ-20-17
+    prd_anchor: "#req-20-17"
+    disposition: [seed, rule]
+    seed_section: 4
+  - req_id: REQ-20-18
+    prd_anchor: "#req-20-18"
+    disposition: [seed, rule, api]
+    seed_section: 4
+  - req_id: REQ-20-19
+    prd_anchor: "#req-20-19"
+    disposition: [seed, rule]
+    seed_section: 5
+  - req_id: REQ-20-20
+    prd_anchor: "#req-20-20"
+    disposition: [seed, type, rule]
+    seed_section: 2
+  - req_id: REQ-20-21
+    prd_anchor: "#req-20-21"
+    disposition: [seed, spec]
+    seed_section: 5
+  - req_id: REQ-20-22
+    prd_anchor: "#req-20-22"
+    disposition: [rule]
+  - req_id: REQ-20-23
+    prd_anchor: "#req-20-23"
+    disposition: [ui, type, rule]
+  - req_id: REQ-20-24
+    prd_anchor: "#req-20-24"
+    disposition: [seed, type, rule]
+    seed_section: 3
+  # ── 第 21 章 ──
+  - req_id: REQ-21-01
+    prd_anchor: "#req-21-01"
+    disposition: [spec]
+  - req_id: REQ-21-02
+    prd_anchor: "#req-21-02"
+    disposition: [spec]
+  - req_id: REQ-21-03
+    prd_anchor: "#req-21-03"
+    disposition: [spec]
+  - req_id: REQ-21-04
+    prd_anchor: "#req-21-04"
+    disposition: [spec]
+  - req_id: REQ-21-05
+    prd_anchor: "#req-21-05"
+    disposition: [spec]
+  - req_id: REQ-21-06
+    prd_anchor: "#req-21-06"
+    disposition: [spec]
+  - req_id: REQ-21-07
+    prd_anchor: "#req-21-07"
+    disposition: [seed, spec]
+    seed_section: 5
+  - req_id: REQ-21-08
+    prd_anchor: "#req-21-08"
+    disposition: [rule]
+  # ── 第 22 章 ──
+  - req_id: REQ-22-01
+    prd_anchor: "#req-22-01"
+    disposition: [rule, spec]
+  - req_id: REQ-22-02
+    prd_anchor: "#req-22-02"
+    disposition: [type, rule]
+  - req_id: REQ-22-03
+    prd_anchor: "#req-22-03"
+    disposition: [dropped]
+    drop_reason: "种子附录 A · 废止能力清单 · D-B · MVP 范围外（REQ-22-03）"
+  - req_id: REQ-22-04
+    prd_anchor: "#req-22-04"
+    disposition: [rule]
+  # ── 第 23 章 ──
+  - req_id: REQ-23-01
+    prd_anchor: "#req-23-01"
+    disposition: [rule]
+  - req_id: REQ-23-02
+    prd_anchor: "#req-23-02"
+    disposition: [type, rule]
+  - req_id: REQ-23-03
+    prd_anchor: "#req-23-03"
+    disposition: [rule, api]
+  - req_id: REQ-23-04
+    prd_anchor: "#req-23-04"
+    disposition: [rule]
