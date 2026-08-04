@@ -1,22 +1,18 @@
 # PRD 覆盖矩阵
 #
-# 事实源：docs/0.1种子文件(传统+AI)/传统种子文件/0.Madehall_PRD.md（vFinal·r1）
+# 事实源：docs/0.1种子文件(传统+AI)/传统种子文件/0.Madehall_PRD.md（vFinal·r2）
 # 校验：node scripts/check-req-coverage.mjs --phase=p3|p4|p5（判据＝退出码 0）
 # 阶段：P3 建（disposition＝归宿声明），P4 回填（*_refs/*_ids＝真实坐标，SOP-1 §一 产出表）
 #
 # 约束（SOP-1 §6.4）：
-#   1) disposition 恒必填非空，取值域＝seed|ui|type|rule|api|spec|dropped
+#   1) disposition 恒必填非空，取值域＝seed|ui|type|rule|adr|api|spec|dropped
+#      （adr 桶为负责人 2026-08-04 裁决新增，落 ⑤ AGENTS.md/adr/；回流登记 BR-P3-04）
 #   2) dropped 与其余取值互斥；dropped 行不出现任何 *_refs/*_ids 字段
 #   3) 含 seed 必填 seed_section（1–5）；dropped 必填 drop_reason 且须匹配种子附录 A 条目
 #   4) PRD 每个 REQ-ID 在本文件中恰好出现一次
 #
-# 生成于 P3；负责人已审核通过（2026-08-04），G3 已过。REQ-ID 总数＝280。
-#
-# P4 待办（AGENTS.md 2026-08-04 改写后新增）：
-#   · 回填 *_refs / *_ids（SOP-1 §一「P3 建，P4 回填」）；
-#   · 按 AGENTS.md 规则 11 扩展本文件 schema，承载 REQ-ID#Fnn 原子事实审计记录
-#     （编号只增不复用；记录冻结输入坐标、事实类型、真实归宿、审计状态）；
-#   · 取值域是否增 ⑤（adr）桶待负责人裁决，见《漏洞回流登记表》BR-P3-04。
+# P4 待办：回填 *_refs/*_ids；按 AGENTS.md 规则 11 扩 schema 承载 REQ-ID#Fnn 原子事实审计记录。
+# 负责人已审核通过（2026-08-04），G3 已过。REQ-ID 总数＝281。
 
 reqs:
   # ── 第 1 章 ──
@@ -34,7 +30,7 @@ reqs:
     seed_section: 1
   - req_id: REQ-01-04
     prd_anchor: "#req-01-04"
-    disposition: [seed, rule]
+    disposition: [seed, rule, adr]
     seed_section: 2
   - req_id: REQ-01-05
     prd_anchor: "#req-01-05"
@@ -59,16 +55,16 @@ reqs:
   # ── 第 2 章 ──
   - req_id: REQ-02-01
     prd_anchor: "#req-02-01"
-    disposition: [rule, api]
+    disposition: [rule, adr, api]
   - req_id: REQ-02-02
     prd_anchor: "#req-02-02"
-    disposition: [type, api]
+    disposition: [type, adr, api]
   - req_id: REQ-02-03
     prd_anchor: "#req-02-03"
-    disposition: [rule]
+    disposition: [rule, adr]
   - req_id: REQ-02-04
     prd_anchor: "#req-02-04"
-    disposition: [rule, api]
+    disposition: [rule, adr, api]
   - req_id: REQ-02-05
     prd_anchor: "#req-02-05"
     disposition: [rule, api]
@@ -705,6 +701,9 @@ reqs:
     prd_anchor: "#req-14-13"
     disposition: [seed, type, rule]
     seed_section: 2
+  - req_id: REQ-14-14
+    prd_anchor: "#req-14-14"
+    disposition: [type, rule, spec]
   # ── 第 15 章 ──
   - req_id: REQ-15-01
     prd_anchor: "#req-15-01"
@@ -978,13 +977,13 @@ reqs:
   # ── 第 23 章 ──
   - req_id: REQ-23-01
     prd_anchor: "#req-23-01"
-    disposition: [rule]
+    disposition: [rule, adr]
   - req_id: REQ-23-02
     prd_anchor: "#req-23-02"
-    disposition: [type, rule]
+    disposition: [type, rule, adr]
   - req_id: REQ-23-03
     prd_anchor: "#req-23-03"
-    disposition: [rule, api]
+    disposition: [rule, adr, api]
   - req_id: REQ-23-04
     prd_anchor: "#req-23-04"
-    disposition: [rule]
+    disposition: [rule, adr]

@@ -221,16 +221,19 @@ P5 规格定稿冻结（参数定稿另计，见 §7.4）
 | :--- | :--- | :--- | :--- |
 | `req_id` | string | 恒必填 | 来自 PRD vFinal 锚点 |
 | `prd_anchor` | string | 恒必填 | PRD vFinal 内锚点 |
-| `disposition` | string[] | 恒必填非空 | 取值域＝`seed \| ui \| type \| rule \| api \| spec \| dropped` |
+| `disposition` | string[] | 恒必填非空 | 取值域＝`seed \| ui \| type \| rule \| adr \| api \| spec \| dropped` |
 | `seed_section` | int 1–5 | 含 `seed` | 种子五节序号 |
 | `ui_refs` | string[] | 含 `ui` | `文件#data-testid` |
 | `type_refs` | string[] | 含 `type` | ②中的 `类型.字段` |
 | `rule_ids` | string[] | 含 `rule` | ③中的 `RULE-*` |
+| `adr_refs` | string[] | 含 `adr` | ⑤中的 `adr/*.md` 编号或 `AGENTS.md` 章节锚点 |
 | `api_refs` | string[] | 含 `api` | ④的 operationId |
 | `spec_ids` | string[] | 含 `spec` | ⑥中的 `SPEC-*` |
 | `drop_reason` | string | `disposition == [dropped]` | 指向种子附录废止清单条目 |
 
 约束两条：**`disposition` 非空**；**`dropped` 与其余取值互斥**——一条需求要么有归宿，要么被废止，不得兼有，因此 `dropped` 行不出现其他 `*_refs`/`*_ids` 字段。
+
+**`adr` 桶的边界（负责人裁决 2026-08-04，回流登记 BR-P3-04）**：⑤（`AGENTS.md` / `adr/` / `SEMANTIC_GUIDE.md`）是六件套之一，且 §7.2 明定「PRD §1.2 逐条转正式 ADR」，故其归宿必须在矩阵中可表达，否则这批 REQ 只能被迫落 `rule` 并为满足检查 5 而编造不存在的 `RULE-*`。`adr` 与其余正向取值可并存（一条需求可同时进种子与 ADR）；仅 `dropped` 保持互斥。
 
 **校验脚本**：`scripts/check-req-coverage.mjs`，**必带 `--phase` 参数**，判据为退出码 0：
 
@@ -246,7 +249,7 @@ node scripts/check-req-coverage.mjs --phase=p3
 | 2 反向全覆盖 | PRD vFinal 每个 REQ-ID 在矩阵中恰好出现一次，缺失即孤儿 | ✅ | ✅ | ✅ |
 | 3 正向可回指·seed | `seed_section` 对应的种子节内有该 REQ-ID 标注 | ✅ | ✅ | ✅ |
 | 4 废止一致 | `dropped` 行的 `drop_reason` 匹配种子附录废止清单条目 | ✅ | ✅ | ✅ |
-| 5 正向可回指·六件套 | `ui_refs`→①、`type_refs`→②、`rule_ids`→③、`api_refs`→④、`spec_ids`→⑥ 逐个真实存在 | 跳过 | ✅ | ✅ |
+| 5 正向可回指·六件套 | `ui_refs`→①、`type_refs`→②、`rule_ids`→③、`api_refs`→④、`adr_refs`→⑤、`spec_ids`→⑥ 逐个真实存在 | 跳过 | ✅ | ✅ |
 | 6 pending 一致 | ②`@pending`、③`status: pending_param`、④`x-status: pending-spike`、⑥`test.skip` 四处标记与《未落值与待验证清单》逐条对应 | 跳过 | ✅ | ✅ |
 
 任一启用项不满足即非零退出并打印清单。**每次运行**（含 p3）必须打印三数：**已覆盖 X / 未验收 Y / 总 N**。Y 恒取自《未落值与待验证清单》（§6.3 已在 P3 建立，故 p3 运行时输入必然存在）；台账文件缺失时脚本直接失败，不得按 Y=0 处理。`--phase=p3` 下第 5、6 项标记为"本阶段跳过"，不得表述为通过。

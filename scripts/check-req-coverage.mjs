@@ -35,17 +35,18 @@ const P = {
 };
 
 const PHASES = ['p3', 'p4', 'p5'];
-const DISPOSITIONS = ['seed', 'ui', 'type', 'rule', 'api', 'spec', 'dropped'];
+const DISPOSITIONS = ['seed', 'ui', 'type', 'rule', 'adr', 'api', 'spec', 'dropped'];
 const REF_FIELDS = {
   ui: 'ui_refs',
   type: 'type_refs',
   rule: 'rule_ids',
+  adr: 'adr_refs',
   api: 'api_refs',
   spec: 'spec_ids',
 };
 const ALLOWED_KEYS = new Set([
   'req_id', 'prd_anchor', 'disposition', 'seed_section',
-  'ui_refs', 'type_refs', 'rule_ids', 'api_refs', 'spec_ids', 'drop_reason',
+  'ui_refs', 'type_refs', 'rule_ids', 'adr_refs', 'api_refs', 'spec_ids', 'drop_reason',
 ]);
 
 // ── 参数 ───────────────────────────────────────────────────────────────────
@@ -292,7 +293,7 @@ if (phase === 'p3') {
     + '本阶段只强制 req_id / prd_anchor / disposition / seed_section / drop_reason；p4、p5 恢复强制。');
 }
 if (!ENABLED.check5) {
-  skipped.push('检查 5 · 正向可回指·六件套（ui_refs→① / type_refs→② / rule_ids→③ / api_refs→④ / spec_ids→⑥ 逐个真实存在）');
+  skipped.push('检查 5 · 正向可回指·六件套（ui_refs→① / type_refs→② / rule_ids→③ / api_refs→④ / adr_refs→⑤ / spec_ids→⑥ 逐个真实存在）');
 } else {
   fail(5, '检查 5 在本阶段应启用，但六件套回指校验尚未实现——P4 生成六件套时必须补齐，不得放行。');
 }
